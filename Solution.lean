@@ -33,12 +33,9 @@ def Serre (π : C(E, B)) : Prop :=
     (∀ a, π (f a) = g (0, a)) →
     ∃ F : C(I × (Fin n → I), E), (∀ a, F (0, a) = f a) ∧ ∀ t a, π (F (t, a)) = g (t, a)
 
-/-- The fibre of the given map over b. -/
 abbrev fibre (π : C(E, B)) (b : B) := {e : E // π e = b}
+def inclusion (π : C(E, B)) (b : B) : C(fibre π b, E) := ⟨Subtype.val, continuous_subtypeVal⟩
 
-def inclusion (π : C(E, B)) (b : B) : C(fibre π b, E) := ⟨Subtype.val, by fun_prop⟩
-
-/-- The standard real simplex and its singular simplices. -/
 abbrev Delta (n : ℕ) := StdSimplex ℝ (Fin (n + 1))
 abbrev Simplex (X : Type) [TopologicalSpace X] (n : ℕ) := C(Delta n, X)
 def vertex (n : ℕ) : Delta n := StdSimplex.single 0
@@ -48,8 +45,7 @@ def affine {m n : ℕ} (f : Fin (m+1) →o Fin (n+1)) : C(Delta m, Delta n) :=
   ⟨StdSimplex.map f, StdSimplex.continuous_map _ _⟩
 
 /-- A local system is a functor from the fundamental groupoid to vector spaces. -/
-abbrev System (k X : Type) [Field k] [TopologicalSpace X] :=
-  FundamentalGroupoid X ⥤ ModuleCat.{0} k
+abbrev System (k X : Type) [Field k] [TopologicalSpace X] := FundamentalGroupoid X ⥤ ModuleCat.{0} k
 
 /-- Cochains take values over the first vertex. -/
 abbrev Cochains (L : System k X) (n : ℕ) :=
@@ -66,13 +62,19 @@ def facePull (L : System k X) {n : ℕ} (f : C(Delta n, Delta (n+1))) :
   map_add' _ _ := funext fun _ => map_add _ _ _
   map_smul' _ _ := funext fun _ => map_smul _ _ _
 
-/-- The face opposite vertex i for 0 ≤ i ≤ n+1. -/
 def omitVertex (n i : ℕ) : Fin (n+1) →o Fin (n+2) where
-  toFun j := ⟨if j.val < i then j.val else j.val + 1, by split <;> omega⟩
+  toFun j := ⟨if j.val < i then j.val else j.val + 1, by
+    split
+    · exact Nat.lt_succ_of_lt j.isLt
+    · exact Nat.succ_lt_succ j.isLt⟩
   monotone' := by
     intro x y h
-    simp only [Fin.le_def] at h ⊢
-    split_ifs <;> omega
+    change (if x.val < i then x.val else x.val + 1) ≤ (if y.val < i then y.val else y.val + 1)
+    split <;> split
+    · exact h
+    · exact Nat.le_succ_of_le h
+    · next hx hy => exact (hx (Nat.lt_of_le_of_lt h hy)).elim
+    · exact Nat.succ_le_succ h
 
 /-- Singular coboundary with local coefficients. -/
 def d (L : System k X) (n : ℕ) : Cochains L n →ₗ[k] Cochains L (n+1) :=
@@ -94,8 +96,7 @@ def Collapse (k : Type) [Field k] (π : C(E, B)) : Prop :=
       ∃ z : Cochains M n, filtered π (p+1) z ∧ filtered π (p+r+1) (d M n x - d M n z)
 
 /-- The constant one-dimensional coefficient system. -/
-abbrev scalars (k X : Type) [Field k] [TopologicalSpace X] : System k X :=
-  (Functor.const _).obj (ModuleCat.of k k)
+abbrev scalars (k X : Type) [Field k] [TopologicalSpace X] : System k X := (Functor.const _).obj (ModuleCat.of k k)
 
 /-- Ordinary singular cocycles and coboundaries. -/
 abbrev cycles (k X : Type) [Field k] [TopologicalSpace X] (n : ℕ) :=
@@ -300,7 +301,6 @@ def coordinates (G : Subgroup (A ≃ₗ[k] A)) : Subalgebra k (G → k) :=
   Algebra.adjoin k {f | ∃ (x : A) (l : A →ₗ[k] k),
     f = (fun g : G => l (g.val x)) ∨ f = (fun g : G => l ((g⁻¹ : G).val x))}
 
-/-- Principal opens for regular functions form a basis. -/
 @[instance_reducible] def zariski {G : Type*} (R : Subalgebra k (G → k)) : TopologicalSpace G where
   IsOpen U := ∀ g ∈ U, ∃ f ∈ R, f g ≠ 0 ∧ ∀ h, f h ≠ 0 → h ∈ U
   isOpen_univ := fun _ _ => ⟨1, R.one_mem, one_ne_zero, fun _ _ => trivial⟩
@@ -402,9 +402,11 @@ on a simplex is the product of the values on the front and back faces. -/
 def preservesCup (e : (⨁ i : ℕ, H k X i) ≃ₗ[k] A) : Prop :=
   ∀ (i j : ℕ) (x : cycles k X i) (y : cycles k X j) (z : cycles k X (i+j)),
     (∀ σ : Simplex X (i+j),
-      let front : Fin (i+1) →o Fin (i+j+1) := ⟨fun a => ⟨a.val, by omega⟩, fun _ _ h => h⟩
+      let front : Fin (i+1) →o Fin (i+j+1) := ⟨fun a =>
+        ⟨a.val, Nat.lt_succ_of_le (Nat.le_trans (Nat.le_of_lt_succ a.isLt) (Nat.le_add_right i j))⟩,
+        fun _ _ h => h⟩
       let back : Fin (j+1) →o Fin (i+j+1) :=
-        ⟨fun a => ⟨i+a.val, by omega⟩, fun _ _ h => Nat.add_le_add_left h i⟩
+        ⟨fun a => ⟨i+a.val, Nat.add_lt_add_left a.isLt i⟩, fun _ _ h => Nat.add_le_add_left h i⟩
       (show k from z.val σ) =
         (show k from x.val (σ.comp (affine front))) * (show k from y.val (σ.comp (affine back)))) →
     imageOf e z = imageOf e x * imageOf e y
