@@ -1,0 +1,192 @@
+version: v0.4
+project:
+  name: Halperin’s conjecture for fibrations with arbitrary monodromy
+  description: >-
+    Let X → E → B be a Serre fibration over a path-connected base. Suppose
+    that X is simply connected and rationally elliptic, with positive Euler
+    characteristic. The rational cohomology Serre spectral sequence collapses
+    at E₂ for arbitrary monodromy and every rational local system pulled back
+    from B, of any rank. If B is simply connected, every rational singular
+    cocycle on X extends to E. If in addition each rational Betti number of B
+    is finite, the Betti numbers of E are the convolution of those of B and X.
+
+    More generally, suppose that the cohomology algebra of X over k is a
+    weighted Artinian complete intersection concentrated in even degrees.
+    Collapse holds for every local system of k-vector spaces pulled back from
+    B if k has characteristic zero or is a finite field of characteristic
+    greater than the total cohomology dimension of X over k.
+
+    Let A be a weighted Artinian complete intersection over a field k of
+    characteristic zero or a finite field of characteristic p > dimₖ A.
+    All k-derivations of negative weight vanish, as do nilpotent k-derivations
+    of weight zero. Over an algebraically closed field of characteristic zero,
+    the identity component of the graded automorphism group is a torus.
+    In characteristic zero, Galois descent gives an equivariant left inverse
+    over the ground field for each equivariant injection between finite-dimensional
+    rational representations of this group defined over that field.
+  authors:
+  - Adam Henriksson
+  responsible_maintainers:
+  - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - math.AT
+  - math.AC
+  msc2020:
+  - 55P62
+  - 55T10
+  - 13N15
+sources:
+- title: Halperin’s conjecture for fibrations with arbitrary monodromy
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.25633129
+  location: paper.pdf
+  type: paper
+  relationship: formalizes
+  author_endorsement: participated
+  license: CC-BY-4.0
+  note: Version 3, 25 December 2026. Theorems 1, 2 and 5, Corollary 3 and the consequences of Theorem 1 for simply connected bases.
+- title: Arbitrary monodromy
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.25619736
+  location: https://zenodo.org/records/25619736
+  type: paper
+  relationship: background
+  author_endorsement: participated
+  license: CC-BY-4.0
+  note: Version 2, 25 December 2026.
+- title: Rational Serre collapse for positively elliptic fibres with finite cohomological monodromy
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.25017770
+  location: https://zenodo.org/records/25017770
+  type: paper
+  relationship: background
+  author_endorsement: participated
+  license: CC-BY-4.0
+  note: Version 1, 9 December 2026. The finite monodromy argument in reference [7].
+- title: Rational homotopy of Serre fibrations
+  authors:
+  - J.-C. Thomas
+  type: paper
+  relationship: background
+  location: Pages 72–74
+  note: Annales de l’Institut Fourier 31 (1981), no. 3, 71–90. Halperin’s conjecture in terms of restriction to the fibre. Reference [15].
+- title: Finiteness in the minimal models of Sullivan
+  authors:
+  - S. Halperin
+  type: paper
+  relationship: background
+  location: Transactions of the American Mathematical Society 230 (1977), 173–199
+  note: Structure theorem for positively elliptic spaces. Reference [6].
+- title: Rational universal fibrations and flag manifolds
+  authors:
+  - W. Meier
+  type: paper
+  relationship: background
+  location: Theorem A
+  note: The negative derivation criterion for trivial cohomological monodromy. Reference [10].
+- title: The Halperin conjecture and negative derivations of weighted Artinian complete intersection algebras
+  authors:
+  - G. Ma
+  id: arXiv:2612.21004v1
+  location: https://arxiv.org/abs/2612.21004v1
+  type: paper
+  relationship: adapts
+  note: Main Theorems A and B. Sections 2–4 adapt the negative-weight argument to include nilpotent derivations of weight zero. Reference [9].
+related_formalizations:
+- id: https://zenodo.org/records/25633129
+  relationship: adapts
+  note: The ArbitraryMonodromy Lean library and the path-connected base results accompanying version 3.
+status:
+  scope: >-
+    Collapse from the second page for arbitrary monodromy and pulled-back
+    local systems, extension of rational cocycles and the Betti number formula
+    over simply connected bases, the two derivation assertions, the torus
+    assertion and equivariant splitting by Galois descent.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    framework: OpenAI
+    tool_setup: >-
+      AI assistance with the research, programs and a draft of the manuscript.
+      The main AI contributions to the proof came from GPT-6.3 Astra.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: >-
+      Preparation of the standalone statements, comparison with the singular
+      cochain construction, adaptation of the Lean sources and verification.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  spend_usd: not tracked
+fidelity:
+  divergences: >-
+    The fibration hypothesis is homotopy lifting for finite cubes. The
+    comparison states vanishing of the page differentials on representatives
+    in the Serre filtration of singular cochains. The second page, associated
+    graded groups and invariant cycles are used in the proof library. For a
+    simply connected base the restriction statement is strengthened to extension
+    of cocycles. The Betti number formula assumes finite-dimensional base
+    cohomology in each degree. The complete intersection statement uses an
+    explicit linear presentation preserving the singular cup product. The torus
+    and splitting assertions use algebraically closed fields of characteristic
+    zero and Galois extensions of characteristic-zero fields, respectively.
+    The examples of infinite monodromy and sharpness in positive characteristic
+    are outside this comparison.
+review:
+  status: self-assessed
+  notes: The results have not been independently reviewed.
+alignment:
+  namespace: Halperin
+  statements:
+  - source: Theorem 1, positively elliptic fibres and all rational local systems
+    lean: Halperin.arbitrary_monodromy
+    module: Solution
+    status: proved
+  - source: Theorem 1, restriction to the fibre over a simply connected base
+    lean: Halperin.cocycle_extension
+    module: Solution
+    status: proved
+  - source: Theorem 1, dimension formula from the second page over a simply connected base
+    lean: Halperin.betti_formula
+    module: Solution
+    status: proved
+  - source: Theorem 2, negative weight
+    lean: Halperin.Algebraic.negative_derivation
+    module: Solution
+    status: proved
+  - source: Theorem 2, nilpotent derivations of weight zero
+    lean: Halperin.Algebraic.nilpotent_derivation
+    module: Solution
+    status: proved
+  - source: Corollary 3, the Zariski identity component
+    lean: Halperin.Algebraic.identity_component_torus
+    module: Solution
+    status: proved
+  - source: Corollary 3, equivariant retractions by descent
+    lean: Halperin.Algebraic.geometric_splitting
+    module: Solution
+    status: proved
+  - source: Theorems 1 and 5, even complete intersections in characteristic zero and over finite fields
+    lean: Halperin.complete_intersection
+    module: Solution
+    status: proved

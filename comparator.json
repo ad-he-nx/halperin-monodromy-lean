@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Halperin.arbitrary_monodromy",
+    "Halperin.cocycle_extension",
+    "Halperin.betti_formula",
+    "Halperin.Algebraic.negative_derivation",
+    "Halperin.Algebraic.nilpotent_derivation",
+    "Halperin.Algebraic.identity_component_torus",
+    "Halperin.Algebraic.geometric_splitting",
+    "Halperin.complete_intersection"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
